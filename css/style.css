@@ -1,0 +1,336 @@
+/* ===== TEAM FIDERS — тёмный минималистичный стиль ===== */
+
+:root {
+  --bg: #0a0a0b;
+  --panel: #141417;
+  --panel-2: #19191d;
+  --line: #26262c;
+  --accent: #b3162b;
+  --accent-bright: #d92640;
+  --bone: #e8e4dc;
+  --muted: #9a958b;
+  --font-display: 'Playfair Display', 'Times New Roman', serif;
+  --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--bone);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+::selection { background: var(--accent); color: var(--bone); }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: 2px;
+}
+
+/* ===== шапка ===== */
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 14px 28px;
+  background: linear-gradient(rgba(10, 10, 11, 0.85), rgba(10, 10, 11, 0.45));
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: background 0.35s ease, border-color 0.35s ease;
+}
+
+.site-header.scrolled {
+  background: rgba(10, 10, 11, 0.92);
+  border-bottom-color: var(--line);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--bone);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.brand:hover { color: var(--accent-bright); }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.nav a:hover {
+  color: var(--bone);
+  border-bottom-color: var(--accent);
+}
+
+/* ===== hero ===== */
+
+.hero {
+  position: relative;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 110px 24px 70px;
+  text-align: center;
+}
+
+.hero-glow {
+  position: absolute;
+  inset: -40% -20% auto;
+  height: 140%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(179, 22, 43, 0.16), transparent 70%);
+  animation: breathe 7s ease-in-out infinite;
+}
+
+/* мягкое «дыхание» свечения */
+@keyframes breathe {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50%      { opacity: 1;   transform: scale(1.08); }
+}
+
+.hero-title {
+  margin: 0 0 22px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  letter-spacing: 0.02em;
+}
+
+.hero-sub {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.divider {
+  max-width: 220px;
+  height: 1px;
+  margin: 46px auto;
+  background: linear-gradient(90deg, transparent, var(--line) 30%, var(--accent) 50%, var(--line) 70%, transparent);
+  opacity: 0.7;
+}
+
+/* ===== секции ===== */
+
+.section {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 24px 40px;
+}
+
+.section-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.02em;
+  text-align: center;
+}
+
+.section-sub {
+  margin: 0 0 46px;
+  text-align: center;
+  color: var(--accent-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
+.section-text {
+  max-width: 760px;
+  margin: 0 auto 34px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.roster-note {
+  margin: 44px 0 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+/* ===== карточки игроков ===== */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 22px;
+}
+
+.player-card {
+  padding: 26px 18px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.player-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(217, 38, 64, 0.45);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 24px rgba(179, 22, 43, 0.15);
+}
+
+.portrait {
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  transition: border-color 0.35s ease;
+}
+
+.player-card:hover .portrait { border-color: rgba(217, 38, 64, 0.5); }
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.player-card:hover .portrait img { transform: scale(1.07); }
+
+.player-name {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.02em;
+}
+
+.player-role {
+  margin: 0 0 10px;
+  color: var(--accent-bright);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.player-quote {
+  margin: 0;
+  color: var(--muted);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+
+/* stagger появления карточек */
+.cards .player-card:nth-child(2) { --d: 0.08s; }
+.cards .player-card:nth-child(3) { --d: 0.16s; }
+.cards .player-card:nth-child(4) { --d: 0.24s; }
+.cards .player-card:nth-child(5) { --d: 0.32s; }
+
+/* ===== карточка победы ===== */
+
+.victory-card {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 30px 28px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  border-radius: 18px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.victory-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 26px rgba(179, 22, 43, 0.18);
+}
+
+.victory-title {
+  margin: 0 0 10px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.7rem;
+}
+
+.victory-text { margin: 0; color: var(--muted); }
+
+/* ===== появление при скролле ===== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+  animation: fadeUp 0.7s cubic-bezier(0.2, 0.6, 0.2, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(26px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ===== футер ===== */
+
+.footer {
+  margin-top: 50px;
+  padding: 26px;
+  text-align: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+}
+
+.footer p { margin: 0; }
+
+/* ===== адаптив ===== */
+
+@media (max-width: 640px) {
+  .site-header { justify-content: center; text-align: center; }
+  .hero { padding-top: 64px; }
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* ===== reduced motion ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-glow { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+  .reveal.visible { animation: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
